@@ -38,6 +38,30 @@ set_default com.apple.dock tilesize int 64 dock
 # Finder: path bar, list view
 set_default com.apple.finder ShowPathbar bool true finder
 set_default com.apple.finder FXPreferredViewStyle string Nlsv finder
+# Screenshots: no floating thumbnail preview after taking one
+set_default com.apple.screencapture show-thumbnail bool false
+
+# Microsoft keyboard (vendor 1118, product 1957): swap Cmd <-> Option on both sides.
+# macOS stores this per keyboard model, so it only affects that keyboard (the built-in
+# keyboard is untouched) and only takes effect while it is connected. Same as
+# System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys for that keyboard.
+# Key codes: 0x7000000E2/E3 = left Option/Cmd, 0x7000000E6/E7 = right Option/Cmd.
+kbd_map() { echo "<dict><key>HIDKeyboardModifierMappingSrc</key><integer>$1</integer><key>HIDKeyboardModifierMappingDst</key><integer>$2</integer></dict>"; }
+KBD_KEY=com.apple.keyboard.modifiermapping.1118-1957-0
+KBD_MAP=(
+  "$(kbd_map 30064771303 30064771302)"  # R-Cmd    -> R-Option
+  "$(kbd_map 30064771299 30064771298)"  # L-Cmd    -> L-Option
+  "$(kbd_map 30064771302 30064771303)"  # R-Option -> R-Cmd
+  "$(kbd_map 30064771298 30064771299)"  # L-Option -> L-Cmd
+)
+# Compare by writing the wanted value to a scratch domain and diffing the read-back.
+TMP_DOMAIN=com.manish.macos-sh.tmp
+defaults write "$TMP_DOMAIN" v -array "${KBD_MAP[@]}"
+if [[ "$(defaults -currentHost read -g "$KBD_KEY" 2>/dev/null)" != "$(defaults read "$TMP_DOMAIN" v)" ]]; then
+  defaults -currentHost write -g "$KBD_KEY" -array "${KBD_MAP[@]}"
+  echo "  set Microsoft keyboard Cmd<->Option swap (reconnect the keyboard or log out to apply)"
+fi
+defaults delete "$TMP_DOMAIN" >/dev/null 2>&1 || true
 
 (( changed_dock ))   && killall Dock   || true
 (( changed_finder )) && killall Finder || true

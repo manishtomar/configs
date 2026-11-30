@@ -77,6 +77,10 @@ ssh -T git@github.com
 ### 6. Finish
 - Restart iTerm2 if it was open, then check Settings → Profiles.
 - Log out and back in so the keyboard/trackpad settings fully apply.
+- Microsoft keyboard: the Cmd/Option swap is already set by `macos.sh`. It applies once that keyboard is
+  connected (unplug/replug it, or log out and back in). Check it in System Settings → Keyboard →
+  Keyboard Shortcuts → Modifier Keys (pick the Microsoft keyboard). If it isn't swapped, set it there.
+  A different receiver or Bluetooth can report a different product ID.
 - Set the default browser: System Settings → Desktop & Dock → Default web browser.
 
 ---
