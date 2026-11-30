@@ -22,6 +22,8 @@ Plugin 'plasticboy/vim-markdown'
 Plugin 'ruanyl/vim-gh-line'
 Plugin 'vim-airline/vim-airline'
 Plugin 'martinda/Jenkinsfile-vim-syntax'
+Plugin 'hashivim/vim-terraform'
+Plugin 'preservim/nerdtree'
 
 " All of your Plugins must be added before the following line
 call vundle#end()            " required

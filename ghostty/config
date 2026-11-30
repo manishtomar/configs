@@ -1,0 +1,6 @@
+# Selecting text will copy it to clipboard
+# https://ghostty.org/docs/config/reference#copy-on-select
+copy-on-select = clipboard
+font-size=15
+keybind = shift+enter=text:\x1b\r
+scrollback-limit=20000000000

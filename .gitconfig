@@ -11,6 +11,8 @@
     std = stash drop
     poh = push origin HEAD
     p = pull -p
+    del-merged-branches = !git branch -d $(git branch --merged | grep -v master | grep -v main)
+    lb = !git reflog show --pretty=format:'%gs ~ %gd' --date=relative | grep 'checkout:' | grep -oE '[^ ]+ ~ .*' | awk -F~ '!seen[$1]++' | head -n 10 | awk -F' ~ HEAD@{' '{printf(\"  \\033[33m%s: \\033[37m %s\\033[0m\\n\", substr($2, 1, length($2)-1), $1)}'
 
 [color]
     status = auto
@@ -20,10 +22,30 @@
 
 [diff]
     tool = vimdiff
+    renameLimit = 4312
 
-[user]
-    name = Manish Tomar
+[pull]
+    rebase = false
 
 [core]
-    editor=vim
-    excludesfile = ~/.gitignore
+    editor = vim
+    excludesfile = ~/.gitignore_global
+
+[submodule]
+    recurse = true
+
+[url "git@github.com:"]
+    insteadOf = https://github.com/
+
+[filter "lfs"]
+    process = git-lfs filter-process
+    required = true
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+
+[init]
+    defaultBranch = main
+
+# Machine-specific identity (name/email) lives here; created by setup.sh.
+[include]
+    path = ~/.gitconfig.local
