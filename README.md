@@ -42,7 +42,7 @@ mkdir -p ~/src && git clone https://github.com/manishtomar/configs.git ~/src/con
 ### 3. Run the setup script
 ```bash
 cd ~/src/configs
-./setup.sh
+./setup.sh             # as your normal user; do NOT use sudo
 # or skip the prompts: GIT_NAME="Manish Tomar" GIT_EMAIL="you@personal.com" ./setup.sh
 ```
 It installs, in order: Command Line Tools check, Homebrew, everything in the `Brewfile`, oh-my-zsh and

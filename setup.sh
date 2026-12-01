@@ -8,6 +8,12 @@
 # Optional env vars: GIT_NAME, GIT_EMAIL (skip the git identity prompt).
 set -euo pipefail
 
+if [[ $EUID -eq 0 ]]; then
+  echo "Don't run this with sudo. Run it as your normal user: ./setup.sh" >&2
+  echo "(Homebrew and some installers will ask for your password when needed.)" >&2
+  exit 1
+fi
+
 REPO="$(cd "$(dirname "$0")" && pwd)"
 BACKUP_DIR="$HOME/.config-backups/$(date +%Y%m%d-%H%M%S)"
 
@@ -51,6 +57,14 @@ log "Homebrew"
 if [[ -x /opt/homebrew/bin/brew ]]; then
   echo "  already installed"
 else
+  # The installer in NONINTERACTIVE mode only uses `sudo -n` (it never prompts), so it
+  # fails with "Insufficient permissions" unless sudo credentials are already cached.
+  if ! id -Gn | tr ' ' '\n' | grep -qx admin; then
+    warn "User '$USER' is not an Administrator. Enable it in System Settings > Users & Groups, then re-run."
+    exit 1
+  fi
+  echo "  Homebrew needs your password (only to create /opt/homebrew):"
+  sudo -v
   NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
