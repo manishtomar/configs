@@ -25,13 +25,27 @@ echo "==> macOS defaults"
 # Keyboard
 set_default NSGlobalDomain KeyRepeat int 2
 set_default NSGlobalDomain InitialKeyRepeat int 15
-# Appearance: dark mode
-set_default NSGlobalDomain AppleInterfaceStyle string Dark
+# Appearance: Auto (light by day, dark at night). macOS manages AppleInterfaceStyle itself.
+set_default NSGlobalDomain AppleInterfaceStyleSwitchesAutomatically bool true
 # Trackpad: natural scrolling off, tap to click on
 set_default NSGlobalDomain com.apple.swipescrolldirection bool false
 set_default com.apple.AppleMultitouchTrackpad Clicking bool true
 set_default com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking bool true
 set_default NSGlobalDomain com.apple.mouse.tapBehavior int 1
+# Trackpad: three-finger drag (System Settings > Accessibility > Pointer Control > Trackpad Options).
+# Enabling it frees up 3 fingers, so swipe between desktops / Mission Control move to 4 fingers
+# (0 = off for 3 fingers, 2 = on for 4 fingers), matching what System Settings does.
+for tp in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+  set_default "$tp" TrackpadThreeFingerDrag bool true
+  set_default "$tp" TrackpadThreeFingerHorizSwipeGesture int 0
+  set_default "$tp" TrackpadThreeFingerVertSwipeGesture int 0
+  set_default "$tp" TrackpadFourFingerHorizSwipeGesture int 2
+  set_default "$tp" TrackpadFourFingerVertSwipeGesture int 2
+done
+if [[ "$(defaults -currentHost read -g com.apple.trackpad.threeFingerDragGesture 2>/dev/null)" != 1 ]]; then
+  defaults -currentHost write -g com.apple.trackpad.threeFingerDragGesture -bool true
+  echo "  set currentHost com.apple.trackpad.threeFingerDragGesture = true"
+fi
 # Dock
 set_default com.apple.dock autohide bool true dock
 set_default com.apple.dock tilesize int 64 dock

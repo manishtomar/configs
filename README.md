@@ -9,7 +9,7 @@ does not change this repo, and editing this repo does not change `$HOME`.
 | `setup.sh` | Run on the **new** Mac. Installs everything and copies the configs. Idempotent: safe to re-run. |
 | `snapshot.sh` | Run on the **old** Mac to refresh the copies in this repo (zshrc, vimrc, .vim, ghostty, iTerm2 prefs). |
 | `Brewfile` | CLI tools, apps (casks) and Mac App Store apps. Edited by hand. |
-| `macos.sh` | macOS preferences (keyboard, trackpad, Dock, Finder, dark mode). Called by `setup.sh`. |
+| `macos.sh` | macOS preferences (keyboard, trackpad, Dock, Finder, auto light/dark appearance). Called by `setup.sh`. |
 | `.gitconfig` | Git aliases/settings. Name/email go in `~/.gitconfig.local` (created by `setup.sh`). |
 | `.zshrc`, `.vimrc`, `.vim/` | Shell and editor configs. |
 | `zsh/manish.zsh` | Personal zsh customisations (spaceship prompt, PATH, aliases, functions). Installed to `~/.oh-my-zsh/custom/`. Curated by hand; work-only parts removed. |
